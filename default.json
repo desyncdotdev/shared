@@ -10,7 +10,8 @@
   "packageRules": [
     {
       "matchManagers": ["github-actions"],
-      "semanticCommitType": "ci"
+      "semanticCommitType": "ci",
+      "groupName": "GitHub Actions"
     }
   ]
 }
