@@ -16,6 +16,12 @@
     {
       "matchManagers": ["composer"],
       "groupName": "Composer"
+    },
+    {
+      "description": "npm and pnpm packages. Not Node and pnpm themselves: their versions can also be in mise.toml, and one pull request should update both",
+      "matchManagers": ["npm"],
+      "matchDepNames": ["!node", "!pnpm"],
+      "groupName": "npm packages"
     }
   ]
 }
