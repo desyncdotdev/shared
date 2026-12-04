@@ -3,7 +3,7 @@
   "description": "Shared Renovate preset for desyncdotdev repositories",
   "extends": [
     "config:recommended",
-    "helpers:pinGitHubActionDigests",
+    "helpers:pinGitHubActionDigestsToSemver",
     ":semanticCommits"
   ],
   "minimumReleaseAge": "7 days",
