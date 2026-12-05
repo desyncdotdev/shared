@@ -9,9 +9,9 @@ name: release-please
 #     secrets:
 #       BOT_PRIVATE_KEY: ${{ secrets.BOT_PRIVATE_KEY }}
 #
-# The repository keeps its own release-please-config.json and .release-please-manifest.json,
-# which release-please reads from the repository itself, and its own .github/release.yml, which
-# GitHub does: see README.md.
+# The repository keeps its own release-please-config.json, with the headings of the release
+# notes, and .release-please-manifest.json: release-please reads them from the repository itself,
+# not from here. See README.md.
 on:
   workflow_call:
     secrets:
@@ -32,16 +32,16 @@ jobs:
   release-please:
     runs-on: ubuntu-slim
     timeout-minutes: 10
-    permissions: {} # everything is done with the desyncdotdev app's token
+    permissions: {} # release-please uses the desyncdotdev app's token
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
 
     steps:
       # The desyncdotdev app opens the release pull request. Unlike GITHUB_TOKEN, its token starts
-      # workflows, so the release pull request gets its checks. The token can only write contents,
-      # pull requests and issues (the labels below), all this job needs. BOT_CLIENT_ID and
-      # BOT_PRIVATE_KEY are the organization's, shared with each repository that calls this.
+      # workflows, so the release pull request gets its checks. The token can only write contents
+      # and pull requests, all release-please needs. BOT_CLIENT_ID and BOT_PRIVATE_KEY are the
+      # organization's, shared with each repository that calls this.
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token
         with:
@@ -49,57 +49,6 @@ jobs:
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
-          permission-issues: write
-
-      # GitHub writes the release notes (changelog-type github), with a heading for each label in
-      # the repository's .github/release.yml. Each merged pull request gets the label for the kind
-      # of change its title says it is. The last 100 are looked at, not only the one just merged,
-      # so a run that was replaced by a newer one before it ran leaves none without a label.
-      - name: Label the merged pull requests
-        shell: bash
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          create_label() {
-            gh label create "$1" --color "$2" --description "$3" --force >/dev/null
-          }
-          create_label "breaking change" b60205 "A change that needs something done when updating"
-          create_label "feature" 0e8a16 "Something new"
-          create_label "bug fix" d93f0b "Something that did not work and now does"
-          create_label "performance" fbca04 "Something that is now faster"
-          create_label "revert" c5def5 "A change that was undone"
-          create_label "documentation" 0075ca "The documentation"
-          create_label "dependencies" 0366d6 "An update of a dependency"
-          create_label "maintenance" ededed "Work behind the scenes"
-
-          # The label for each pull request without one, from its Conventional Commits title:
-          # "feat(api)!: ..." is a breaking change, "chore(deps): ..." an update of a dependency.
-          # Release pull requests have release-please's own labels, and their release.yml
-          # leaves them out. The $ in single quotes are jq's, not the shell's.
-          # shellcheck disable=SC2016
-          gh pr list --state merged --limit 100 --json number,title,labels --jq '
-            def kind:
-              (capture("^(?<type>[a-z]+)(\\((?<scope>[^)]*)\\))?(?<breaking>!)?:") // {}) as $title
-              | if $title.breaking then "breaking change"
-                elif $title.type == "deps" or $title.scope == "deps" then "dependencies"
-                elif $title.type == "feat" then "feature"
-                elif $title.type == "fix" then "bug fix"
-                elif $title.type == "perf" then "performance"
-                elif $title.type == "revert" or startswith("Revert ") then "revert"
-                elif $title.type == "docs" then "documentation"
-                else "maintenance"
-                end;
-            ["breaking change", "feature", "bug fix", "performance", "revert", "documentation",
-              "dependencies", "maintenance"] as $labels
-            | .[]
-            | select([.labels[].name] | any(IN($labels[])) | not)
-            | select([.labels[].name] | any(startswith("autorelease:")) | not)
-            | "\(.number)\t\(.title | kind)"
-          ' | while IFS=$'\t' read -r number label; do
-            gh api --method POST "repos/${GH_REPO}/issues/${number}/labels" -f "labels[]=${label}" >/dev/null
-            echo "#${number}: ${label}"
-          done
 
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release
