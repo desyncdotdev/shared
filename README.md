@@ -1,18 +1,10 @@
 # desyncdotdev/shared
 
-Shared configuration for desyncdotdev repositories.
+Settings every desyncdotdev repository shares.
 
 ## Renovate
 
-`default.json` is the org-wide Renovate preset:
-
-- `config:recommended`
-- GitHub Actions pinned to digests, with the full release version (`v7.0.1`, not `v7`) in the comment (`helpers:pinGitHubActionDigestsToSemver`)
-- Every update titled `deps: …` (`:semanticCommitTypeAll(deps)`, no scope), so release notes list them under their own heading
-- One pull request each for GitHub Actions, Composer and npm/pnpm package updates (not pnpm itself), with major updates in a separate one for each
-- A 7-day grace period (`minimumReleaseAge`) before a new release is proposed
-
-To use it, extend it in a repo's `renovate.json` and add repo-specific settings next to it:
+A repository's `renovate.json` extends the preset here:
 
 ```json
 {
@@ -21,16 +13,16 @@ To use it, extend it in a repo's `renovate.json` and add repo-specific settings 
 }
 ```
 
+Renovate then waits a week before it offers a new version, pins GitHub Actions to a commit, puts the updates of
+GitHub Actions, Composer and npm in one pull request each (major versions apart), and titles them `deps: …`, so the
+release notes list them under 📦 Dependencies.
+
 ## Releases
 
-`.github/workflows/release-please.yml` runs [release-please](https://github.com/googleapis/release-please) for a
-repository: it keeps a release pull request open, and tags the release when that is merged. It works as the
-`desyncdotdev` GitHub App, whose pull requests, unlike those of a workflow's own token, get their checks. The
-organization's `BOT_CLIENT_ID` variable and `BOT_PRIVATE_KEY` secret must be shared with the repository, which passes
-the secret on (not `secrets: inherit`, which would hand over all of its secrets).
+A repository releases with the release-please workflow here. It keeps a pull request open for the next release, opened
+as the desyncdotdev app so that its checks run, and tags the release once that is merged.
 
-To use it, call it on a push to `main`, pinned to a commit of this repository (Renovate keeps it up to date), and
-read its outputs to deploy or to add files to the release:
+A repository calls it on every push to `main`, pinned to a commit of this repository (Renovate keeps it up to date):
 
 ```yaml
 on:
@@ -41,34 +33,33 @@ permissions: {}
 
 jobs:
   release-please:
-    uses: desyncdotdev/shared/.github/workflows/release-please.yml@<sha> # main
+    uses: desyncdotdev/shared/.github/workflows/release-please.yml@<commit> # main
     secrets:
       BOT_PRIVATE_KEY: ${{ secrets.BOT_PRIVATE_KEY }}
     permissions: {}
-
-  deploy:
-    needs: release-please
-    if: ${{ needs.release-please.outputs.release_created == 'true' }}
-    # … check out needs.release-please.outputs.tag_name
 ```
 
-release-please reads `release-please-config.json` and `.release-please-manifest.json` from the repository itself,
-so each repository keeps its own. Give it these headings for the release notes, in plain English: every type has
-one, so every merged pull request is in the notes and leads to a release.
+The organization's `BOT_CLIENT_ID` variable and `BOT_PRIVATE_KEY` secret have to be shared with it.
+
+release-please only reads its settings from the repository itself, so each one keeps them in its own
+`release-please-config.json`. Give it these headings for the release notes, the same everywhere:
 
 ```json
 "changelog-sections": [
-  {"type": "feat", "section": "✨ New features"},
-  {"type": "fix", "section": "🐛 Bug fixes"},
-  {"type": "perf", "section": "⚡ Faster"},
-  {"type": "revert", "section": "↩️ Undone"},
-  {"type": "docs", "section": "📖 Documentation"},
-  {"type": "deps", "section": "📦 Dependency updates"},
-  {"type": "refactor", "section": "🧹 Behind the scenes"},
-  {"type": "test", "section": "🧹 Behind the scenes"},
-  {"type": "build", "section": "🧹 Behind the scenes"},
-  {"type": "ci", "section": "🧹 Behind the scenes"},
-  {"type": "style", "section": "🧹 Behind the scenes"},
-  {"type": "chore", "section": "🧹 Behind the scenes"}
+  { "type": "feat", "section": "✨ Features" },
+  { "type": "fix", "section": "🐛 Bug fixes" },
+  { "type": "perf", "section": "⚡ Performance" },
+  { "type": "revert", "section": "⏪ Reverted" },
+  { "type": "deps", "section": "📦 Dependencies" },
+  { "type": "docs", "section": "📖 Documentation" },
+  { "type": "refactor", "section": "♻️ Refactor" },
+  { "type": "test", "section": "🧪 Tests" },
+  { "type": "build", "section": "🏗️ Build" },
+  { "type": "ci", "section": "🤖 CI" },
+  { "type": "style", "section": "🎨 Style" },
+  { "type": "chore", "section": "🧹 Chores" }
 ]
 ```
+
+Every type has a heading, so every merged pull request leads to a release. A repository's title check should accept
+the same types.
