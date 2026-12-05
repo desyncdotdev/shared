@@ -29,3 +29,19 @@ jobs:
       - uses: amannn/action-semantic-pull-request@c5e23b7e584519ee15caa684cf60d056aa9f035f # v6.1.3
         env:
           GITHUB_TOKEN: ${{ github.token }}
+        with:
+          # The types the release notes have a heading for (desyncdotdev/shared): the usual ones,
+          # and deps, which Renovate's updates use.
+          types: |
+            feat
+            fix
+            perf
+            revert
+            deps
+            docs
+            refactor
+            test
+            build
+            ci
+            style
+            chore

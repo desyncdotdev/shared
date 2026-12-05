@@ -1,0 +1,8 @@
+{
+  "name": "desyncdotdev-release-please",
+  "private": true,
+  "description": "Runs release-please with the changelog headings of desyncdotdev/shared",
+  "dependencies": {
+    "release-please": "17.12.0"
+  }
+}
