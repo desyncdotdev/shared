@@ -8,7 +8,7 @@ Shared configuration for desyncdotdev repositories.
 
 - `config:recommended`
 - GitHub Actions pinned to digests, with the full release version (`v7.0.1`, not `v7`) in the comment (`helpers:pinGitHubActionDigestsToSemver`)
-- Semantic commits (`:semanticCommits`), with `ci` as the type for GitHub Actions updates
+- Every update titled `deps: …` (`:semanticCommitTypeAll(deps)`, no scope), so release notes list them under their own heading
 - One pull request each for GitHub Actions, Composer and npm/pnpm package updates (not pnpm itself), with major updates in a separate one for each
 - A 7-day grace period (`minimumReleaseAge`) before a new release is proposed
 
