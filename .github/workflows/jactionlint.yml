@@ -1,0 +1,29 @@
+name: jactionlint
+
+# Checks the workflows, with shellcheck on their scripts, for every pull request: the other
+# repositories run the release-please workflow from here.
+
+on:
+  pull_request:
+
+permissions: {}
+
+# A newer push to the same pull request replaces the run for the one before.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # The ruleset on main requires this check by its name, jactionlint.
+  jactionlint:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/jactionlint@72c00452809bcca05b8bc12acdcf15dd7a9c1c5e # v2.6.0
