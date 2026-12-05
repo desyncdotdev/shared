@@ -13,8 +13,9 @@ A repository's `renovate.json` extends the preset here:
 }
 ```
 
-Renovate then waits a week before it offers a new version, pins GitHub Actions to a commit, and puts the updates of
-GitHub Actions, Composer and npm in one pull request each (major versions apart).
+Renovate then waits a week before it offers a new version, pins GitHub Actions to a commit, puts the updates of
+GitHub Actions, Composer and npm in one pull request each (major versions apart), and titles them `deps: …`, so the
+release notes list them under 📦 Dependencies.
 
 ## Release notes
 

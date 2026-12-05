@@ -4,13 +4,14 @@
   "extends": [
     "config:recommended",
     "helpers:pinGitHubActionDigestsToSemver",
-    ":semanticCommits"
+    ":semanticCommits",
+    ":semanticCommitTypeAll(deps)",
+    ":semanticCommitScopeDisabled"
   ],
   "minimumReleaseAge": "7 days",
   "packageRules": [
     {
       "matchManagers": ["github-actions"],
-      "semanticCommitType": "ci",
       "groupName": "GitHub Actions"
     },
     {
