@@ -1,18 +1,23 @@
 name: release-please
 
 # Keeps a repository's release pull request open, and tags the release when it is merged. A
-# repository calls it from its own workflow on a push to main, with its secrets, and reads the
-# outputs to deploy or to add files to the release:
+# repository calls it from its own workflow on a push to main, with the app's private key, and
+# reads the outputs to deploy or to add files to the release:
 #
 #   release-please:
 #     uses: desyncdotdev/shared/.github/workflows/release-please.yml@<sha> # main
-#     secrets: inherit
+#     secrets:
+#       BOT_PRIVATE_KEY: ${{ secrets.BOT_PRIVATE_KEY }}
 #
 # The repository keeps its own release-please-config.json and .release-please-manifest.json,
 # which release-please reads from the repository itself, and its own .github/release.yml, which
 # GitHub does: see README.md.
 on:
   workflow_call:
+    secrets:
+      BOT_PRIVATE_KEY:
+        description: The desyncdotdev app's private key, the organization's secret
+        required: true
     outputs:
       release_created:
         description: Whether this run tagged a release

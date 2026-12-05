@@ -26,7 +26,8 @@ To use it, extend it in a repo's `renovate.json` and add repo-specific settings 
 `.github/workflows/release-please.yml` runs [release-please](https://github.com/googleapis/release-please) for a
 repository: it keeps a release pull request open, and tags the release when that is merged. It works as the
 `desyncdotdev` GitHub App, whose pull requests, unlike those of a workflow's own token, get their checks; the
-organization's `BOT_CLIENT_ID` variable and `BOT_PRIVATE_KEY` secret must be shared with the repository.
+organization's `BOT_CLIENT_ID` variable and `BOT_PRIVATE_KEY` secret must be shared with the repository, which
+passes the secret on (not `secrets: inherit`, which would hand over all of its secrets).
 
 GitHub writes the release notes, so each lists its pull requests with who made them, thanks anyone contributing for
 the first time and links to the full comparison. The workflow labels each merged pull request by its
@@ -59,7 +60,8 @@ permissions: {}
 jobs:
   release-please:
     uses: desyncdotdev/shared/.github/workflows/release-please.yml@<sha> # main
-    secrets: inherit
+    secrets:
+      BOT_PRIVATE_KEY: ${{ secrets.BOT_PRIVATE_KEY }}
     permissions: {}
 
   deploy:
