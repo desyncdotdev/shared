@@ -1,3 +1,0 @@
-# Node, for release-please/, which the release-please workflow runs. Renovate updates it.
-[tools]
-node = "26"

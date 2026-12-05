@@ -13,14 +13,13 @@ A repository's `renovate.json` extends the preset here:
 }
 ```
 
-Renovate then waits a week before it offers a new version, pins GitHub Actions to a commit, puts the updates of
+Renovate then waits a week before it offers a new version, pins GitHub Actions to a commit, and puts the updates of
 GitHub Actions, Composer and npm in one pull request each (major versions apart).
 
 ## Releases
 
 A repository releases with the release-please workflow here. It keeps a pull request open for the next release, opened
-as the desyncdotdev app so that its checks run, and tags the release once that is merged. The release notes have the
-same headings everywhere, such as ✨ Features, 🐛 Bug fixes and 📦 Dependencies, set in `release-please/`.
+as the desyncdotdev app so that its checks run, and tags the release once that is merged.
 
 A repository calls it on every push to `main`, pinned to a commit of this repository (Renovate keeps it up to date):
 
@@ -39,5 +38,27 @@ jobs:
     permissions: {}
 ```
 
-Its own `release-please-config.json` holds the rest, such as the files that carry the version. The organization's
-`BOT_CLIENT_ID` variable and `BOT_PRIVATE_KEY` secret have to be shared with it.
+The organization's `BOT_CLIENT_ID` variable and `BOT_PRIVATE_KEY` secret have to be shared with it.
+
+release-please only reads its settings from the repository itself, so each one keeps them in its own
+`release-please-config.json`. Give it these headings for the release notes, the same everywhere:
+
+```json
+"changelog-sections": [
+  { "type": "feat", "section": "✨ Features" },
+  { "type": "fix", "section": "🐛 Bug fixes" },
+  { "type": "perf", "section": "⚡ Performance" },
+  { "type": "revert", "section": "⏪ Reverted" },
+  { "type": "deps", "section": "📦 Dependencies" },
+  { "type": "docs", "section": "📖 Documentation" },
+  { "type": "refactor", "section": "♻️ Refactor" },
+  { "type": "test", "section": "🧪 Tests" },
+  { "type": "build", "section": "🏗️ Build" },
+  { "type": "ci", "section": "🤖 CI" },
+  { "type": "style", "section": "🎨 Style" },
+  { "type": "chore", "section": "🧹 Chores" }
+]
+```
+
+Every type has a heading, so every merged pull request leads to a release. A repository's title check should accept
+the same types.
