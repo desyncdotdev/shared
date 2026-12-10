@@ -15,7 +15,9 @@ A repository's `renovate.json` extends the preset here:
 
 Renovate then waits a week before it offers a new version, pins GitHub Actions to a commit, puts the updates of
 GitHub Actions, Composer and npm in one pull request each (major versions apart), and titles them `deps: …`, so the
-release notes list them under 📦 Dependencies.
+release notes list them under 📦 Dependencies. Each pull request shows the
+[Merge Confidence](https://docs.renovatebot.com/merge-confidence/) badges (Age, Adoption, Passing and Confidence) for
+Go, npm, Maven, PyPI, NuGet, Packagist and RubyGems packages.
 
 ## Release notes
 
