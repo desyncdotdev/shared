@@ -4,7 +4,7 @@ Settings every desyncdotdev repository shares.
 
 ## Renovate
 
-A repository's `renovate.json` extends the preset here:
+A repository's `.github/renovate.json` extends the preset here:
 
 ```json
 {
@@ -22,7 +22,7 @@ Go, npm, Maven, PyPI, NuGet, Packagist and RubyGems packages.
 ## Release notes
 
 release-please reads its settings from the repository itself, so each repository copies these headings into its own
-`release-please-config.json`, the same everywhere:
+`.github/release-please-config.json`, the same everywhere:
 
 ```json
 "changelog-sections": [
