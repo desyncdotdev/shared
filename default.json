@@ -24,6 +24,11 @@
       "matchManagers": ["npm"],
       "matchDepNames": ["!pnpm"],
       "groupName": "npm packages"
+    },
+    {
+      "description": "Releases of our own packages, such as the desyncdotdev Terraform providers, come in at once: their own checks already test them before release",
+      "matchPackageNames": ["desyncdotdev/**", "github.com/desyncdotdev/**", "ghcr.io/desyncdotdev/**"],
+      "minimumReleaseAge": "0 days"
     }
   ]
 }
