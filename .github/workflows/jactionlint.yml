@@ -16,7 +16,7 @@ concurrency:
 jobs:
   # The ruleset on main requires this check by its name, jactionlint.
   jactionlint:
-    runs-on: ubuntu-slim
+    runs-on: self-hosted
     timeout-minutes: 10
     permissions:
       contents: read
