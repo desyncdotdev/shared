@@ -1,4 +1,4 @@
-name: jactionlint
+name: arbitre
 
 # Checks the workflows, with shellcheck on their scripts, for every pull request: the other
 # repositories run the release-please workflow from here.
@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The ruleset on main requires this check by its name, jactionlint.
-  jactionlint:
+  # The ruleset on main requires this check by its name, arbitre.
+  arbitre:
     runs-on: ubuntu-slim
     timeout-minutes: 10
     permissions:
@@ -26,4 +26,4 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/jactionlint@72c00452809bcca05b8bc12acdcf15dd7a9c1c5e # v2.6.0
+      - uses: jdx/arbitre@89e2bcc95c89e7d4509061a19636c436f808a726 # v3.0.0
