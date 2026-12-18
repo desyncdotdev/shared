@@ -29,6 +29,24 @@
       "description": "Releases of our own packages, such as the desyncdotdev Terraform providers, come in at once: their own checks already test them before release",
       "matchPackageNames": ["desyncdotdev/**", "github.com/desyncdotdev/**", "ghcr.io/desyncdotdev/**"],
       "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "Runtimes and server software come in at once, so their security releases never wait. Renovate cannot tell which of their releases fix a security problem, so this goes for all of them",
+      "matchDepNames": [
+        "node",
+        "php",
+        "frankenphp",
+        "dunglas/frankenphp",
+        "composer",
+        "python",
+        "go",
+        "golang",
+        "debian",
+        "gcr.io/distroless/**",
+        "k3s-io/k3s",
+        "cloudflare/cloudflared"
+      ],
+      "minimumReleaseAge": "0 days"
     }
   ]
 }
