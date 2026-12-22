@@ -16,7 +16,7 @@ concurrency:
 jobs:
   # The ruleset on main requires this check by its name, arbitre.
   arbitre:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
